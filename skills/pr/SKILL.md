@@ -30,7 +30,7 @@ Keep secrets, private hostnames and personal data out. If a security finding is 
 
 ## Publish and review
 
-Push the branch and open the PR as a draft. Run `dev:lens-review` on it, fix what is real and review the fix, then update the description and mark it ready. Do the same for anything added later. If each commit was already lens reviewed, as in `dev:batch-pr`, don't repeat it. Rewriting only the description needs no review.
+Push the branch and open the PR as a draft. Run `dev:lens-review` on it, fix what is real and review the fix, then push, update the description and mark it ready. Do the same for anything added later.
 
 Reply with the link.
 

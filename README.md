@@ -29,7 +29,7 @@ Once per Claude account:
 2. Set this as the setup script of each cloud environment you use. It installs the preferences, and PowerShell for the skill scripts:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/daniellittledev/dev-tools/main/scripts/cloud-setup.sh | bash
+curl -fsSL --retry 3 https://raw.githubusercontent.com/daniellittledev/dev-tools/main/scripts/cloud-setup.sh | bash
 ```
 
 New sessions then have both, in every repository. Claude reruns the script about every two days, which is when changes to the preferences arrive.
@@ -43,7 +43,7 @@ claude plugin marketplace add https://github.com/daniellittledev/dev-tools.git
 claude plugin install dev@dev-tools
 ```
 
-Then add this line to `~/.claude/CLAUDE.md`, with anything personal to you below it:
+Then put this line in `~/.claude/CLAUDE.md`, replacing any earlier copy of the template, with anything personal to you below it:
 
 ```markdown
 @~/.claude/plugins/marketplaces/dev-tools/templates/AGENTS.md
