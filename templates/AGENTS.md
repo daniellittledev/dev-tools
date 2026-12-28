@@ -24,7 +24,7 @@
 
 ## Working
 
-- Prefer PowerShell (`pwsh`) or JavaScript for scripts. Don't use Python unless it is necessary.
+- Write scripts in JavaScript (Node) when they have to be cross-platform, and in PowerShell (`pwsh`) on Windows. Avoid Python.
 - For large tasks, write a script to accomplish the task rather than performing steps manually.
 - Ask before adding dependencies, changing public APIs, or reformatting unrelated code.
 - Suggest an alternative if there is a better way.
