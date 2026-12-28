@@ -1,14 +1,16 @@
 {
   "name": "dev-tools",
+  "description": "Our shared Claude Code skills",
   "owner": {
     "name": "Daniel Little",
     "url": "https://github.com/daniellittledev"
   },
+  "renames": { "dev-tools": "dev" },
   "plugins": [
     {
-      "name": "dev-tools",
+      "name": "dev",
       "source": "./",
-      "description": "Skills for development with Claude Code: property-lens code review and pull requests that explain why."
+      "description": "Shared development skills: planning, a backlog in the repository, commits and pull requests that explain why, lens review and manual testing."
     }
   ]
 }
