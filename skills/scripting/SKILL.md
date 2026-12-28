@@ -12,9 +12,9 @@ One script that does the whole job beats many small steps. It asks for access on
 
 Use the language the repository already uses for scripts. Otherwise:
 
-- **Bash or PowerShell** when most of the work is running other commands.
-- **Node with JavaScript** for anything else that has to run on more than one platform.
-- **PowerShell** for anything else on Windows.
+- **PowerShell** (`pwsh`) by default. It runs on Windows and Linux, and our cloud setup installs it.
+- **Bash** for small jobs that mostly run other commands on Linux, or where PowerShell can't be relied on.
+- **Node with JavaScript** when the project is already JavaScript, or a library the job needs is.
 - **Not Python,** unless something the job needs exists only there.
 
 Use what the language comes with, and add a dependency only when it saves real work.

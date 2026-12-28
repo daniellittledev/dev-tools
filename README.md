@@ -33,7 +33,9 @@ Once per Claude account:
 curl -fsSL --retry 3 https://raw.githubusercontent.com/daniellittledev/dev-tools/main/scripts/cloud-setup.sh | bash
 ```
 
-New sessions then have both, in every repository. Claude reruns the script about every two days, which is when changes to the preferences arrive.
+To install the .NET 11 SDK too, end the line with `| bash -s -- --dotnet`.
+
+New sessions then have it all, in every repository. Claude saves the result and reruns the script about every two days, which is when changes to the preferences arrive.
 
 ### Local sessions
 

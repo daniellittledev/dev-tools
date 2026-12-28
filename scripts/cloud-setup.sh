@@ -1,25 +1,42 @@
 #!/usr/bin/env bash
-# Prepares a Claude cloud environment: our preferences as the user CLAUDE.md, and PowerShell for the skill scripts.
-# Bash, because it runs before pwsh exists. The README says how to use it.
+# Prepares a Claude cloud environment: our preferences as the user CLAUDE.md, and PowerShell for scripts.
+# Pass --dotnet to add the .NET SDK. Bash, because it runs before pwsh exists. The README says how to use it.
 
 PREFERENCES_URL=https://raw.githubusercontent.com/daniellittledev/dev-tools/main/templates/AGENTS.md
+DOTNET_VERSION=11.0
+DOTNET_PACKAGES=(dotnet-host dotnet-{sdk,runtime,hostfxr,targeting-pack,apphost-pack}-"$DOTNET_VERSION" aspnetcore-{runtime,targeting-pack}-"$DOTNET_VERSION")
+
+warn() { echo "cloud-setup: $*" >&2; }
 
 install_preferences() {
   mkdir -p ~/.claude &&
     curl -fsSL --retry 3 "$PREFERENCES_URL" -o ~/.claude/CLAUDE.md
 }
 
-install_pwsh() {
-  . /etc/os-release &&
-    curl -fsSL --retry 3 https://packages.microsoft.com/keys/microsoft.asc -o /usr/share/keyrings/microsoft.asc &&
-    echo "deb [arch=amd64 signed-by=/usr/share/keyrings/microsoft.asc] https://packages.microsoft.com/ubuntu/$VERSION_ID/prod $VERSION_CODENAME main" \
-      > /etc/apt/sources.list.d/microsoft.list &&
-    apt-get update -qq &&
-    apt-get install -y -qq powershell &&
-    pwsh --version
-}
+# Unpacks Microsoft's packages instead of installing them, which skips refreshing Ubuntu's package lists, the slowest step.
+# It also gets .NET past two obstacles: the default network blocks its usual download site, and these packages are built
+# for Debian and ask for libraries by Debian's names. apt still checks every signature, and its state stays in a temporary folder.
+unpack() (
+  work="$(mktemp -d)" || exit 1
+  apt=(apt-get -qq
+    -o "Dir::Etc::SourceList=$work/sources.list" -o Dir::Etc::SourceParts=/dev/null
+    -o "Dir::State::Lists=$work/lists" -o "Dir::Cache=$work"
+    -o APT::Sandbox::User=root -o Acquire::Retries=3)
 
-# A failing setup script can stop the session from starting, and neither of these is worth that.
-install_preferences || echo 'The user CLAUDE.md was not installed.' >&2
-command -v pwsh >/dev/null || install_pwsh || echo 'PowerShell was not installed; the dev: skill scripts will not run.' >&2
+  mkdir -p "$work/lists/partial" "$work/debs" &&
+    cd "$work/debs" &&
+    curl -fsSL --retry 3 https://packages.microsoft.com/keys/microsoft.asc -o "$work/microsoft.asc" &&
+    echo "deb [arch=amd64 signed-by=$work/microsoft.asc] https://packages.microsoft.com/debian/12/prod bookworm main" > "$work/sources.list" &&
+    "${apt[@]}" update &&
+    "${apt[@]}" download "$@" || exit 1
+
+  for deb in *.deb; do dpkg-deb -x "$deb" / || exit 1; done
+)
+
+# A failing setup script can stop the session from starting, and nothing here is worth that.
+install_preferences || warn 'the user CLAUDE.md was not installed.'
+unpack powershell && pwsh --version || warn 'PowerShell was not installed, so the dev: skill scripts will not run.'
+if [ "${1:-}" = --dotnet ]; then
+  unpack "${DOTNET_PACKAGES[@]}" && dotnet --version || warn '.NET was not installed.'
+fi
 exit 0
