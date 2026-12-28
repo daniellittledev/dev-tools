@@ -13,6 +13,8 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+# Windows consoles can default to an older encoding, which garbles what git and gh return.
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new()
 
 function Get-Page([string] $Resource, [int] $Page) {
     # REST, because cloud sessions block the GraphQL API that `gh pr` uses.
@@ -44,14 +46,16 @@ function ConvertTo-Finding($Comment) {
 
 # Reviews run in a session leave no comments, only what the PR description says they found.
 function ConvertTo-ReviewNote($PullRequest) {
-    $sections = @("$($PullRequest.body)" -split '(?m)^(?=#+ )' | Where-Object { $_ -match '^#+ .*\breview' -and $_ -notmatch '^#+ review notes' } | ForEach-Object { $_.Trim() })
+    # A section runs to the next heading that is not deeper than its own, so findings under subheadings are kept.
+    $pattern = '(?msi)^(#+) (?!review notes)[^\n]*\breview(s|ed)?\b.*?(?=^(?!\1#)#+ |\z)'
+    $sections = @([regex]::Matches("$($PullRequest.body)", $pattern) | ForEach-Object { $_.Value.Trim() })
     if ($sections) { [ordered]@{ pr = $PullRequest.number; title = $PullRequest.title; notes = $sections } }
 }
 
 function Get-FixCommit([int] $Count) {
-    $lines = & git log "--max-count=$Count" --no-merges --extended-regexp --regexp-ignore-case '--grep=^(fix|revert|hotfix|bug)' '--format=%h%x09%s'
+    $lines = & git log --no-merges '--format=%h%x09%s'
     if ($LASTEXITCODE -ne 0) { throw 'Could not read the git log.' }
-    @($lines | ForEach-Object {
+    @($lines | Where-Object { $_ -match '\t(fix|revert|hotfix|bug)' } | Select-Object -First $Count | ForEach-Object {
             $sha, $subject = $_ -split "`t", 2
             [ordered]@{ sha = $sha; subject = $subject }
         })

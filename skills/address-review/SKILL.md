@@ -10,6 +10,8 @@ A review comment is a claim about the code, not an order. Some are right, some a
 
 ## Decide
 
+Work on the PR's own branch, up to date with its remote. If there is uncommitted work, stop and ask.
+
 Take the unresolved threads that are waiting on us, and any requests in the review summaries. Only GitHub's GraphQL API and GitHub MCP tools say whether a thread is resolved, and cloud sessions block GraphQL.
 
 Open the code each one cites, trace whether the problem can really happen, and choose an outcome:
@@ -26,7 +28,7 @@ Show the outcomes as a short table, then carry on.
 
 ## Fix
 
-Change only what the comment needs, with one commit per cause. Run the checks it affects, then run `dev:lens-review` on each commit. If a fix grows, turn it into a proposal.
+Change only what the comment needs, with one commit per cause, using `dev:commit`. Run the checks it affects, then run `dev:lens-review` on each commit. Fix what is real and review that too, before pushing. If a fix grows, turn it into a proposal.
 
 ## Reply
 

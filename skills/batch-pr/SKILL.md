@@ -8,7 +8,7 @@ argument-hint: "[issues or a description of the work]"
 
 Several small PRs cost several builds, deploys and context switches. One PR made of reviewed commits costs one, and stays readable because each commit stands alone.
 
-Agree the list of issues first, and the order if some depend on others. Leave out anything too large or risky to share a PR, and say why.
+Agree the list of issues first, and the order if some depend on others. Leave out anything too large or risky to share a PR, and say why. Start a branch from the latest default branch, unless the work already has one.
 
 ## For each issue
 

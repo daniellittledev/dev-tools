@@ -13,7 +13,7 @@ If the repository already has a backlog, follow its own README and tools, even w
 ## Set up
 
 1. Copy the files in `${CLAUDE_SKILL_DIR}/template` to `issues/`, and set the id prefix and areas in `backlog.json` to suit the project. Agree the prefix with the user, since ids last.
-2. If the project uses GitHub Actions, copy `${CLAUDE_SKILL_DIR}/backlog.yml` to `.github/workflows/`.
+2. If the project uses GitHub Actions, copy `${CLAUDE_SKILL_DIR}/backlog.yml` to `.github/workflows/`, and correct the branch if the default is not `main`.
 3. Add a line to the project's `CLAUDE.md` saying the backlog is in `issues/` and to start from its `INDEX.md`.
 4. Run `issues/backlog.ps1`, then file the work already known.
 
@@ -29,10 +29,10 @@ Mark it `ready` only if nothing is left to decide. When unsure, use `needs-decis
 
 - **Decided:** record the answer and its reason, then make it `ready`.
 - **Deferred:** record what would bring it back.
-- **Finished:** use `backlog.ps1 -Finish`, then add a dated note of what was done and how it was checked. Use `-As wontfix` only when the user decides against it.
+- **Finished:** use `backlog.ps1 -Finish`, then add a dated note of what was done and how it was checked. Use `-As wontfix` only when the user decides against it, after changing any issue that waits for it.
 - **Needs testing:** it stays open until a person has tried it. Passing tests don't close it.
 
-Add dated notes rather than rewriting history. If two branches took the same id, renumber the one not yet merged.
+Add dated notes rather than rewriting history. If two branches took the same id, renumber the one not yet merged. Run `backlog.ps1` after a merge instead of resolving `INDEX.md` by hand.
 
 ## Done when
 

@@ -13,6 +13,8 @@ param(
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+# Windows consoles can default to an older encoding, which garbles what git and gh return.
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new()
 
 function Invoke-Git {
     $output = & git -c core.quotePath=false @args

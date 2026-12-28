@@ -49,4 +49,6 @@ Readiness says who has to be involved. Finished issues don't have one.
 ./backlog.ps1 -Check                           # what CI runs
 ```
 
-Commit INDEX.md with the change that caused it.
+Commit INDEX.md with the change that caused it. After a merge, or if it conflicts, run `backlog.ps1` again instead of fixing it by hand.
+
+Name other issues by id, and files by their path from the repository root. Relative links break when an issue moves to `closed/`.
