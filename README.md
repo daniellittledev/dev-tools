@@ -14,6 +14,7 @@ Our shared Claude Code skills, for local and cloud sessions.
 | [`dev:model`](skills/model/SKILL.md) | Design a feature types-first, before writing it |
 | [`dev:pr`](skills/pr/SKILL.md) | Open a draft PR that explains why, lens review it, then mark it ready |
 | [`dev:scripting`](skills/scripting/SKILL.md) | Write a script that gathers everything up front and can be run again safely |
+| [`dev:spec`](skills/spec/SKILL.md) | Write a lasting high-level spec, and a detailed one to build from, before work starts |
 | [`dev:verify`](skills/verify/SKILL.md) | Walk through the testing that automated tests can't cover |
 
 Run one with `/dev:<skill>`, or describe what you want and Claude will pick it.
