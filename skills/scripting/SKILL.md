@@ -10,9 +10,11 @@ One script that does the whole job beats many small steps. It asks for access on
 
 ## Choose the language
 
-- **Node with JavaScript** when it has to run on more than one platform.
-- **PowerShell** on Windows.
-- **Bash or PowerShell** wherever most of the work is running other commands.
+Use the language the repository already uses for scripts. Otherwise:
+
+- **Bash or PowerShell** when most of the work is running other commands.
+- **Node with JavaScript** for anything else that has to run on more than one platform.
+- **PowerShell** for anything else on Windows.
 - **Not Python,** unless something the job needs exists only there.
 
 Use what the language comes with, and add a dependency only when it saves real work.
@@ -20,9 +22,9 @@ Use what the language comes with, and add a dependency only when it saves real w
 ## Shape
 
 1. **Gather.** Fetch everything the job needs in one go, from every source, so a key or sign-in is needed only once. Read secrets from the environment or a prompt, and never print or save them.
-2. **Save.** Write what was fetched to local CSV or JSON files as it arrives. Later runs start from those files unless asked to fetch again. Keep them out of git.
-3. **Process.** Work from the saved files with small, pure functions, and print a short summary with the path to the full results.
-4. **Change.** Leave anything that alters a remote system until last, and offer a dry run when a mistake would be hard to undo.
+2. **Save.** Write what was fetched to local CSV or JSON files as it arrives. A rerun of the same job picks up from those files. A new job, or a script run regularly, fetches again. Keep them out of git.
+3. **Process.** Work from the saved files with small, pure functions, and print a short summary with when the data was fetched and the path to the full results.
+4. **Change.** Leave anything that alters a remote system until last, check the data is still current before doing it, and offer a dry run when a mistake would be hard to undo.
 
 Make it safe to run again. After a failure, fixing the script and rerunning it should carry on from where it stopped, without repeating finished work.
 
@@ -36,5 +38,5 @@ Either way, stop on the first unexpected error and say what failed and on which 
 ## Done when
 
 - It has run on real input, and the result was checked.
-- Running it again does no harm and fetches nothing it already has.
+- Running it again does no harm, and after a failure it fetches only what is missing.
 - A failure would say enough to fix it.
