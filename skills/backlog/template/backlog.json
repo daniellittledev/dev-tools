@@ -1,0 +1,4 @@
+{
+  "prefix": "ABC",
+  "areas": ["client", "server", "design", "testing", "docs"]
+}
