@@ -33,10 +33,23 @@ unpack() (
   for deb in *.deb; do dpkg-deb -x "$deb" / || exit 1; done
 )
 
+# Unpacking doesn't bring dependencies, and both PowerShell and .NET crash without this one.
+install_icu() {
+  ldconfig -p | grep -q libicuuc && return
+  apt-get update -qq && apt-get install -y -qq '^libicu[0-9]+$' >/dev/null
+}
+
+has_pwsh() { pwsh --version >/dev/null 2>&1; }
+has_dotnet() { dotnet --list-sdks 2>/dev/null | grep -q "^$DOTNET_VERSION"; }
+
 # A failing setup script can stop the session from starting, and nothing here is worth that.
 install_preferences || warn 'the user CLAUDE.md was not installed.'
-unpack powershell && pwsh --version || warn 'PowerShell was not installed, so the dev: skill scripts will not run.'
+install_icu || warn 'the ICU library was not installed.'
+has_pwsh || unpack powershell
+has_pwsh || warn 'PowerShell is not working, so the dev: skill scripts will not run.'
 if [ "${1:-}" = --dotnet ]; then
-  unpack "${DOTNET_PACKAGES[@]}" && dotnet --version || warn '.NET was not installed.'
+  # Unpacking over another .NET would hide its SDKs from the projects that need them.
+  command -v dotnet >/dev/null || unpack "${DOTNET_PACKAGES[@]}"
+  has_dotnet || warn ".NET $DOTNET_VERSION is not available."
 fi
 exit 0
