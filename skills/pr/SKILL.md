@@ -32,7 +32,7 @@ Keep secrets, private hostnames and personal data out. If a security finding is 
 
 Push the branch and open the PR as a draft. Run `dev:lens-review` on it, fix what is real and review the fix, then push, update the description and mark it ready. Do the same for anything added later.
 
-If the work had a detailed spec and is now complete, move anything worth keeping to the docs and delete it before marking the PR ready. Deleting it needs no review.
+If the work had a detailed spec and is now complete, move anything worth keeping to where it belongs, then delete it and push before marking the PR ready. What moved is reviewed like any other change, the deletion needs no review.
 
 If each commit was already lens reviewed, as in `dev:batch-pr`, mark it ready without another review. If only the description changed, leave a draft as a draft.
 
@@ -42,5 +42,5 @@ Reply with the link.
 
 - Someone new to the code could say why the change exists after the first section.
 - No sentence only restates the diff.
-- Every commit has been lens reviewed, and the real findings are fixed, unless only the description changed.
+- Every commit has been lens reviewed, and the real findings are fixed, unless only the description changed or a detailed spec was deleted.
 - Every claim, especially about testing, is something you saw.
