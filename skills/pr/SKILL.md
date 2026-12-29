@@ -32,6 +32,8 @@ Keep secrets, private hostnames and personal data out. If a security finding is 
 
 Push the branch and open the PR as a draft. Run `dev:lens-review` on it, fix what is real and review the fix, then push, update the description and mark it ready. Do the same for anything added later.
 
+If the work had a detailed spec and is now complete, move anything worth keeping to the docs and delete it before marking the PR ready. Deleting it needs no review.
+
 If each commit was already lens reviewed, as in `dev:batch-pr`, mark it ready without another review. If only the description changed, leave a draft as a draft.
 
 Reply with the link.
