@@ -1,0 +1,20 @@
+# Builds and tests a pull request as it would be merged, and keeps the package for deploy.yml to reuse.
+# Main reuses it only if this whole run succeeded, so keep unrelated checks in other workflows.
+name: PR
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 # the merge result, not the branch: only that can match main's tree
+      - uses: ./.github/actions/build

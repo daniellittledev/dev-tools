@@ -1,0 +1,69 @@
+# Deploys main, normally with the package its pull request built and tested from the same files (pr.yml).
+# Builds here only when there is no such package, for example because main moved on or it expired.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      package: ${{ steps.find.outputs.package }}
+      run: ${{ steps.find.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: find
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $package = "build-$(git rev-parse 'HEAD^{tree}')"
+          $run = ./.github/scripts/Find-Build.ps1 -Name $package -Workflow pr.yml
+          "package=$package", "run=$run" >> $env:GITHUB_OUTPUT
+          $source = $run ? "reused from [the pull request's run]($env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$run)" : 'not found, so built here'
+          "``$package``: $source" >> $env:GITHUB_STEP_SUMMARY
+
+  build:
+    needs: find
+    if: needs.find.outputs.run == ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/build
+
+  deploy:
+    needs: [find, build]
+    # Without !cancelled(), a skipped build would skip this too.
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main'
+      && (needs.find.outputs.run != '' || needs.build.result == 'success') }}
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      actions: read # to download from the pull request's run
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.find.outputs.package }}
+          path: package
+          run-id: ${{ needs.find.outputs.run || github.run_id }}
+          github-token: ${{ github.token }}
+
+      # TODO: sign in, deploy ./package, then check that what is live is this package
+      - name: Deploy
+        shell: pwsh
+        run: throw 'Not written yet.'

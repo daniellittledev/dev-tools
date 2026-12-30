@@ -13,6 +13,7 @@ Our shared Claude Code skills, for local and cloud sessions.
 | [`dev:lens-review`](skills/lens-review/SKILL.md) | Review a change through the few questions that suit it, design first |
 | [`dev:model`](skills/model/SKILL.md) | Design a feature types-first, before writing it |
 | [`dev:pr`](skills/pr/SKILL.md) | Open a draft PR that explains why, lens review it, then mark it ready |
+| [`dev:reuse-pr-build`](skills/reuse-pr-build/SKILL.md) | Set up GitHub CI/CD that deploys the build the PR already tested |
 | [`dev:scripting`](skills/scripting/SKILL.md) | Write a script that gathers everything up front and can be run again safely |
 | [`dev:verify`](skills/verify/SKILL.md) | Walk through the testing that automated tests can't cover |
 

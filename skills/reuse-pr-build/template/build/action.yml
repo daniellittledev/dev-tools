@@ -1,0 +1,28 @@
+# A composite action rather than a reusable workflow, which would rename the PR's "build" check.
+name: Build
+description: Test the checked-out tree and upload its deployable package as build-<tree hash>
+
+runs:
+  using: composite
+  steps:
+    # Nothing in the package may depend on the commit or branch: the commit a pull request builds is not the one that lands on main.
+    - name: Name the package
+      shell: pwsh
+      run: |
+        $tree = git rev-parse 'HEAD^{tree}'
+        "PACKAGE=build-$tree" >> $env:GITHUB_ENV
+
+    # TODO: set up tools, install, test, then write everything the deploy needs to ./package
+    - name: Test and package
+      shell: pwsh
+      run: throw 'Not written yet.'
+
+    # Last, so a package exists only if everything above passed.
+    - name: Upload package
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ env.PACKAGE }}
+        path: package
+        if-no-files-found: error
+        retention-days: 14
+        overwrite: true # a re-run uploads the same name again
